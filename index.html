@@ -41,6 +41,10 @@ i{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:f
 .kotak b{background:none!important;width:auto;height:auto;font-size:3rem}
 .kotak small{font-size:.75em}
 #letter .scroll{background:#fdf3e1;padding:10px;box-shadow:0 10px 24px #0003}
+.baca{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+#letter .scroll{flex:0 1 min(900px,calc((100vh - 200px)*1.78));min-width:0}
+.panah{flex:none;min-width:0;width:52px;height:52px;padding:0;font-size:1.5rem;background:#7a1f2b}
+@media(max-width:600px){.baca{gap:4px}.panah{width:38px;height:38px;font-size:1rem}}
 </style></head><body>
 
 <section id="p1">
@@ -59,9 +63,8 @@ i{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:f
 <button id="gb">Buka</button><p id="gs"></p></form><button class="back" onclick="show('menu')">← Kembali</button></section>
 
 <section id="letter" hidden>
-<div class="scroll"><img id="s" alt="Surat" onclick="this.classList.toggle('z')"></div>
+<div class="baca"><button class="panah" aria-label="Sebelumnya" onclick="page(-1)">❮</button><div class="scroll"><img id="s" alt="Surat" onclick="this.classList.toggle('z')"></div><button class="panah" aria-label="Selanjutnya" onclick="page(1)">❯</button></div>
 <div id="n"></div><small>Ketuk gambar untuk memperbesar</small>
-<button onclick="page(-1)">Sebelumnya</button><button onclick="page(1)">Selanjutnya</button>
 <button class="back" onclick="show('menu')">← Kembali</button></section>
 
 <section id="gift" hidden><h2 id="gt">Ada kado buat kamu</h2>
