@@ -35,6 +35,8 @@ body:before{background:url(garden.webp) center bottom/cover;filter:blur(3px)}
 @media(max-aspect-ratio:1/1){body:before{background-position:80% bottom}}
 .amplop img{width:min(88vw,440px);rotate:-3deg;filter:drop-shadow(0 8px 10px #0003)}
 .hadiah img{width:min(70vw,320px);animation:goyang 1.4s infinite;filter:drop-shadow(0 8px 10px #0003)}
+.kue{animation:muncul 1s cubic-bezier(.2,1.6,.4,1) both,goyang 2.5s ease-in-out 1s infinite}
+@keyframes muncul{from{scale:0;opacity:0}to{scale:1;opacity:1}}
 </style></head><body>
 
 <section>
@@ -60,13 +62,14 @@ body:before{background:url(garden.webp) center bottom/cover;filter:blur(3px)}
 <textarea name="p3" placeholder="Permintaan 3" required maxlength="500"></textarea>
 <button id="k">Kirim ke Peri Nala</button><p id="st"></p></form></section>
 
-<section><h2>Happy Birthday,<br>Papuy 💗</h2><button onclick="scrollTo({top:0,behavior:'smooth'});confetti()">Ulang dari awal</button></section>
+<section><h2>Happy Birthday,<br>Papuy 💗</h2><button onclick="document.documentElement.style.scrollSnapType='none';scrollTo(0,0);location.reload()">Ulang dari awal</button></section>
 
 <dialog id="gate"><form id="gf"><h2>Khusus orang dalam 🤫</h2>
 <input id="pw" type="password" inputmode="numeric" placeholder="Masukkan kode" required>
 <button id="gb">Buka</button> <button type="button" onclick="gate.close()">Batal</button><p id="gs"></p></form></dialog>
 
 <script>
+history.scrollRestoration='manual';scrollTo(0,0);
 const URL_SHEET="https://script.google.com/macros/s/AKfycbyzQQIJVC6IkkF1UCq1dVET0fs9ifOfEDPujjHzH0sDPww-vIbTLcOzpxahF6D-GbXa2g/exec";
 const o=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting)e.target.classList.add('tampil')}),{threshold:.2});
 document.querySelectorAll('section').forEach(x=>o.observe(x));
