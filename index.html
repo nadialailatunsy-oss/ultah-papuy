@@ -95,6 +95,6 @@ function confetti(){const t=Date.now(),v=setInterval(()=>{if(Date.now()-t>3500)r
 confetti();
 f.onsubmit=async e=>{e.preventDefault();k.disabled=true;st.textContent='Mengirim...';
 try{await fetch(URL_SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
-st.textContent='Got it! I'll keep these safe 🤍';k.hidden=true}
+st.textContent="Got it! I'll keep these safe 🤍";k.hidden=true}
 catch{st.textContent='Gagal terkirim. Cek internet, lalu coba lagi.';k.disabled=false}};
 </script></body></html>
