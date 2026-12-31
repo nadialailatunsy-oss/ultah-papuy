@@ -59,13 +59,13 @@ body:before{inset:-12px -12px auto;height:calc(100vh + 24px);height:calc(100lvh 
 <button class="hadiah" id="box" onclick="minta('kado')"><img src="hadiah.webp" alt="Kotak kado"><br>Ketuk kadonya</button>
 <img class="kado" id="kado" alt="Buket bunga berisi foto" hidden></section>
 
-<section><h2>🧚 Wishes</h2>
-<div class="card" id="w0"><p>Halo, Papuy! Aku Peri Nala. Di hari ulang tahunmu ini, aku memberimu 3 permintaan untuk dikabulkan. Pikirkan baik-baik, yaa ✨</p><button onclick="w0.hidden=true;f.hidden=false">Mulai minta</button></div>
+<section><h2>Make a Wish</h2>
+<div class="card" id="w0"><p>It's your day, Puy. Tulis 3 wishes kamu buat setahun ke depan. 🤍</p><button onclick="w0.hidden=true;f.hidden=false">Write my wishes</button></div>
 <form class="card" id="f" hidden>
-<textarea name="p1" placeholder="Permintaan 1" required maxlength="500"></textarea>
-<textarea name="p2" placeholder="Permintaan 2" required maxlength="500"></textarea>
-<textarea name="p3" placeholder="Permintaan 3" required maxlength="500"></textarea>
-<button id="k">Kirim ke Peri Nala</button><p id="st"></p></form></section>
+<textarea name="p1" placeholder="Wish 1" required maxlength="500"></textarea>
+<textarea name="p2" placeholder="Wish 2" required maxlength="500"></textarea>
+<textarea name="p3" placeholder="Wish 3" required maxlength="500"></textarea>
+<button id="k">Send my wishes</button><p id="st"></p></form></section>
 
 <section><svg viewBox="0 0 600 180" role="img" aria-label="Happy Birthday, Papuy"><g text-anchor="middle" style="font-size:58px"><text x="300" y="72">Happy Birthday,</text><text x="300" y="148">Papuy 💗</text></g></svg></section>
 
@@ -95,6 +95,6 @@ function confetti(){const t=Date.now(),v=setInterval(()=>{if(Date.now()-t>3500)r
 confetti();
 f.onsubmit=async e=>{e.preventDefault();k.disabled=true;st.textContent='Mengirim...';
 try{await fetch(URL_SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
-st.textContent='Permintaanmu sudah Peri Nala terima. Tunggu dikabulkan, yaa ✨';k.hidden=true}
+st.textContent='Got it! I'll keep these safe 🤍';k.hidden=true}
 catch{st.textContent='Gagal terkirim. Cek internet, lalu coba lagi.';k.disabled=false}};
 </script></body></html>
